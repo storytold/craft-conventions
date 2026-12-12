@@ -12,10 +12,10 @@ Follow the upstream Rust Style Guide. Run `cargo fmt --all` from the workspace r
 
 ## Preferred crates
 
-| Task | Default |
-| --- | --- |
-| HTTP services | [axum](https://docs.rs/axum/) |
-| Dates, times and time zones | [jiff](https://docs.rs/jiff/) |
-| Native desktop UI | [GPUI](https://www.gpui.rs/) |
+| Task | Default | Avoid for new work |
+| --- | --- | --- |
+| HTTP services | [axum](https://docs.rs/axum/) or [actix-web](https://docs.rs/actix-web) | `iron`, `rocket` |
+| Dates, times and time zones | [jiff](https://docs.rs/jiff/) | `chrono` |
+| Native desktop UI | [GPUI](https://www.gpui.rs/) | `egui` |
 
 Use these defaults when choosing a dependency for new work. Within an existing service, use its established stack so the feature fits the surrounding code.
