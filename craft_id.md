@@ -1,16 +1,18 @@
 # Craft IDs
 
-A Craft ID is a resource prefix followed by an alphanumeric body. Store and pass the whole string in database keys, URLs and API responses. Clients can copy it verbatim.
+**API contract:** IDs and tokens are opaque, case-sensitive strings. Store and send the entire value exactly as received. The service may change the prefix, body format or total length of newly issued values as it grows. Clients must never validate, route, authorize or infer a resource type from an ID or token prefix.
+
+For example, pass the value of `user_id` directly to the users endpoint, even if its prefix is unfamiliar. Use the API's resource fields for type and creation time. In API schemas and SDKs, document IDs as opaque strings. Use variable-length storage and avoid prefix patterns or length limits derived from today's examples.
 
 ![A lowercase Craft ID with user_ as its prefix, followed by a 10-character timestamp and 16 characters of randomness.](assets/craft-id.svg)
 
-## Three choices for each resource
+## Three choices for ID issuers
 
-1. **Register the prefix in the app.** Record the resource, prefix, timestamp layout and alphabet together. Across all apps, **`user_` is reserved for users**. Use it for user records and references to them. An app can register its own prefixes for other resources, such as `render_job_`. Keep retired prefixes in the registry so a saved ID keeps its meaning.
-2. **Choose the timestamp resolution.** Use the **ULID layout** for milliseconds and 80 bits of randomness. Use the **KSUID layout** for seconds and 128 bits of randomness. Keep the choice stable for that prefix.
+1. **Register the prefix in the app.** Record the resource, prefix, timestamp layout and alphabet together. Across all apps, **`user_` is reserved for users**. This reservation prevents another resource from claiming the prefix. An app can register its own prefixes for other resources, such as `render_job_`. Keep retired prefixes in the registry so a saved ID keeps its meaning.
+2. **Choose the timestamp resolution.** Use the **ULID layout** for milliseconds and 80 bits of randomness. Use the **KSUID layout** for seconds and 128 bits of randomness. These are starting points. A service can allocate more random bits as issuance grows. Count only the random bits toward entropy and let the prefix add to the total length.
 3. **Choose the body alphabet.** For an all-lowercase ID like the one above, use **lowercase Crockford Base32**. **Uppercase Crockford Base32** gives the same width and value range. **Mixed-case Base62** is the shorter, non-Crockford option. Preserve the chosen case in URLs, database indexes and lookups. In Base62, `A` and `a` encode different values.
 
-## Allowed characters
+## Characters for newly issued IDs
 
 | Part | Rule |
 | --- | --- |
@@ -18,9 +20,11 @@ A Craft ID is a resource prefix followed by an alphanumeric body. Store and pass
 | Body | Use only ASCII letters and digits from the registered alphabet. Underscores belong exclusively to the prefix. |
 | Whole ID | Reject dashes, periods, spaces and all other punctuation except the prefix underscores. |
 
-Split at the **last underscore**, then look up the complete prefix. Validate the body's alphabet, case, exact width and decoded range against that entry. A project endpoint can reject a `user_` ID before doing a database lookup.
+If the issuing service parses its own IDs, split at the **last underscore** and validate against the formats that service has issued. Before switching generators, make sure stored IDs and links still resolve alongside newly issued IDs.
 
-## Body formats
+## Standard body formats
+
+These widths describe two standard binary layouts. Craft sets no universal entropy length or total ID length. A longer random field defines a custom layout that the issuer records in its registry.
 
 | Binary layout | Timestamp field | Crockford Base32 body | Base62 body |
 | --- | --- | --- | --- |
@@ -29,12 +33,12 @@ Split at the **last underscore**, then look up the complete prefix. Validate the
 
 Place the timestamp before the cryptographically generated random bits. Encode the complete value as a big-endian unsigned integer and left-pad with `0` to the listed width. Standard ULID text uses Crockford Base32. Standard KSUID text uses Base62. The other two pairings are Craft encodings of the same binary layouts.
 
-Crockford digits in value order are `0123456789abcdefghjkmnpqrstvwxyz`, or their uppercase equivalents. Base62 digits in value order are `0–9`, then `A–Z`, then `a–z`. Within a prefix, bytewise sorting groups IDs by timestamp. IDs minted in the same tick can appear in any order. [Crockford alphabet](https://www.crockford.com/base32.html) · [KSUID Base62 alphabet](https://github.com/segmentio/ksuid/blob/master/base62.go)
+Crockford digits in value order are `0123456789abcdefghjkmnpqrstvwxyz`, or their uppercase equivalents. Base62 digits in value order are `0–9`, then `A–Z`, then `a–z`. Within one fixed-width layout, alphabet and prefix, bytewise sorting groups IDs by timestamp. IDs minted in the same tick can appear in any order. [Crockford alphabet](https://www.crockford.com/base32.html) · [KSUID Base62 alphabet](https://github.com/segmentio/ksuid/blob/master/base62.go)
 
 ## Benefits of a resource prefix
 
 - **Spot IDs in logs.** In an ArtCraft generation trace, `jinf_` marks the inference job and `m_` marks its output media file. You can tell which resource failed even when a log line has no field labels.
-- **Filter or redact by type.** Filter a trace for `render_job_` to follow render jobs. When sharing a support log, a redactor can match complete `user_` IDs and replace their bodies with `[redacted]`, keeping the resource type visible.
+- **Filter or redact by type.** Filter a trace for `render_job_` to follow render jobs. The issuer can use its prefix registry to find IDs in free text. In client logs, redact sensitive fields by name so new token formats are covered too.
 - **Copy and paste the whole ID.** Many editors on Windows, macOS and Linux treat letters, digits and underscores as one word. A double-click selects the entire ID for copying, while a dash often ends the selection early. In a UI with a **Copy ID** button, one click copies the full value.
 
 ArtCraft keeps current and retired prefixes in one registry and tests for collisions. [ArtCraft prefix registry](https://github.com/storytold/artcraft-services/blob/main/crates/schema/public/tokens/src/prefixes.rs) · [Stripe's object ID design](https://dev.to/4thzoa/designing-apis-for-humans-object-ids-3o5a)
