@@ -4,7 +4,7 @@ Give every user-facing credential a stable prefix that names the issuing system 
 
 ## Issuing and handling credentials
 
-- Generate the secret body with a cryptographically secure random generator. One straightforward format is a service prefix followed by 32 random bytes encoded in Crockford Base32. Keep bare UUIDs out of credential formats.
+- Generate the secret body with a cryptographically secure random generator. ArtCraft API keys use 40 random lowercase Crockford Base32 characters after the prefix. Keep bare UUIDs out of credential formats. [ArtCraft key generator](https://github.com/storytold/artcraft-services/blob/main/crates/service/web/storyteller_web/src/util/generate_api_key.rs)
 - Show a new API key once. For a bearer key used only to verify incoming requests, store a digest and compare it in constant time. For a secret the service must retrieve, such as a webhook signing key, use the service's secret store.
 - Give the credential record its own public ID for listings, logs and revocation. Redact the credential itself from logs, traces and error messages.
 - Support rotation and revocation. If a key leaks, revoke it and issue a replacement. Use explicitly incomplete examples such as `artcraft_api_<redacted>` in docs and tickets.
