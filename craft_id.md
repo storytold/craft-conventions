@@ -14,9 +14,10 @@ A Craft ID pairs a readable resource prefix with an alphanumeric body. **API cal
 
 ## Why the format works
 
-- **Diagnose a failure from a log line.** In an ArtCraft generation trace, `jinf_` identifies the inference job and `m_` identifies its output media file. Either value still carries that clue when pasted into a ticket.
-- **Filter and redact.** An operator can search for `render_job_` to find render jobs. The issuer can use its prefix registry to redact IDs in free text. Clients should redact sensitive fields by name so newly issued token formats are covered too.
-- **Copy the whole ID.** In browsers and terminals on Windows, macOS and Linux, a double-click on a Craft ID typically highlights the whole string, ready to copy. Ordinary word selection keeps letters, digits and underscores together. A dash often creates a word boundary and leaves only part of the ID highlighted.
+- **Easily spot IDs in log lines.** In an ArtCraft generation trace, `jinf_` identifies the inference job and `m_` identifies its output media file. You know what these are in raw logs, and either value still carries that clue when pasted into a ticket. These are human-/SRE-first IDs.
+- **Filter.** An operator can search for `render_job_` to find render jobs. It makes it easy to tail logs for certain events or entities, and you couldn't do that easily with a numeric ID.
+- **Redact.** It's easy to set redaction rules for `secret_key_` in various systems.
+- **Copy the whole ID.** In browsers and terminals on Windows, macOS and Linux, a double-click on a Craft ID typically highlights the whole string, ready to copy. Ordinary word selection keeps letters, digits and underscores together. A dash often creates a word boundary and leaves only part of the ID highlighted. For example, try to highlight craft ID `user_01jgfjjz3vfvjc7v0b9vhvkzbp` vs. UUID `a67dc480-93fe-4b21-8db5-e9caf701263d`.
 - **Group database keys by time.** With the same prefix, alphabet and fixed-width layout, bytewise ordering puts earlier clock ticks first. IDs issued in the same tick can appear in any order. Use an explicit time field for queries that span formats.
 
 ## Using an ID from an API
