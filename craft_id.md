@@ -31,9 +31,13 @@ Place the timestamp before the cryptographically generated random bits. Encode t
 
 Crockford digits in value order are `0123456789abcdefghjkmnpqrstvwxyz`, or their uppercase equivalents. Base62 digits in value order are `0–9`, then `A–Z`, then `a–z`. Within a prefix, bytewise sorting groups IDs by timestamp. IDs minted in the same tick can appear in any order. [Crockford alphabet](https://www.crockford.com/base32.html) · [KSUID Base62 alphabet](https://github.com/segmentio/ksuid/blob/master/base62.go)
 
-## Why the prefix earns its space
+## Benefits of a resource prefix
 
-In an ArtCraft Services generation trace, `jinf_` identifies the inference job and `m_` identifies the media file it produced. That distinction survives copying either value into a ticket. An underscore also lets many editors select the whole ID with a double-click. ArtCraft keeps current and retired prefixes in one registry and tests for collisions. [ArtCraft prefix registry](https://github.com/storytold/artcraft-services/blob/main/crates/schema/public/tokens/src/prefixes.rs) · [Stripe's object ID design](https://dev.to/4thzoa/designing-apis-for-humans-object-ids-3o5a)
+- **Spot IDs in logs.** In an ArtCraft generation trace, `jinf_` marks the inference job and `m_` marks its output media file. You can tell which resource failed even when a log line has no field labels.
+- **Filter or redact by type.** Filter a trace for `render_job_` to follow render jobs. When sharing a support log, a redactor can match complete `user_` IDs and replace their bodies with `[redacted]`, keeping the resource type visible.
+- **Copy and paste the whole ID.** Many editors on Windows, macOS and Linux treat letters, digits and underscores as one word. A double-click selects the entire ID for copying, while a dash often ends the selection early. In a UI with a **Copy ID** button, one click copies the full value.
+
+ArtCraft keeps current and retired prefixes in one registry and tests for collisions. [ArtCraft prefix registry](https://github.com/storytold/artcraft-services/blob/main/crates/schema/public/tokens/src/prefixes.rs) · [Stripe's object ID design](https://dev.to/4thzoa/designing-apis-for-humans-object-ids-3o5a)
 
 Existing formats keep their original parser. For example, ArtCraft's `MediaFileToken` has a random lowercase suffix and a total length of 32 characters, including `m_`. Only apply the timestamped widths above to resources registered with those layouts. [MediaFileToken](https://github.com/storytold/artcraft-services/blob/main/crates/schema/public/tokens/src/tokens/media_files.rs)
 
