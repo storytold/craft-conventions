@@ -33,7 +33,7 @@ Crockford digits in value order are `0123456789abcdefghjkmnpqrstvwxyz`, or their
 
 ## Why the prefix earns its space
 
-In an ArtCraft Services generation trace, `jinf_` identifies the inference job and `m_` identifies the media file it produced. That distinction survives copying either value into a ticket. An underscore also lets many editors select the whole ID with a double-click. ArtCraft keeps current and retired prefixes in one registry and tests for collisions. [ArtCraft prefix registry](https://github.com/storytold/artcraft-services/blob/main/crates/schema/public/tokens/src/prefixes.rs) · [Stripe's object ID design](https://dev.to/stripe/designing-apis-for-humans-object-ids-3o5a)
+In an ArtCraft Services generation trace, `jinf_` identifies the inference job and `m_` identifies the media file it produced. That distinction survives copying either value into a ticket. An underscore also lets many editors select the whole ID with a double-click. ArtCraft keeps current and retired prefixes in one registry and tests for collisions. [ArtCraft prefix registry](https://github.com/storytold/artcraft-services/blob/main/crates/schema/public/tokens/src/prefixes.rs) · [Stripe's object ID design](https://dev.to/4thzoa/designing-apis-for-humans-object-ids-3o5a)
 
 Existing formats keep their original parser. For example, ArtCraft's `MediaFileToken` has a random lowercase suffix and a total length of 32 characters, including `m_`. Only apply the timestamped widths above to resources registered with those layouts. [MediaFileToken](https://github.com/storytold/artcraft-services/blob/main/crates/schema/public/tokens/src/tokens/media_files.rs)
 
@@ -56,3 +56,12 @@ Existing formats keep their original parser. For example, ArtCraft's `MediaFileT
 | KSUID | Crockford upper | `export_2G13F36MDBQ0HK29YV8YPGC01GEPQAT5` |
 | KSUID | Base62 | `batch_2r0IYALlkmjtAW93YFMaPqyCW2J` |
 | KSUID | Base62 | `hook_2r0IYVbyshBUxlMgTKBhNfwTDTq` |
+
+## Further reading
+
+- Why a type prefix helps someone reading a log or API response. [Designing APIs for humans: Object IDs](https://dev.to/4thzoa/designing-apis-for-humans-object-ids-3o5a)
+- How Clerk pairs a Stripe-style prefix with a sortable body. [Generating sortable Stripe-like IDs with Segment's KSUIDs](https://clerk.com/blog/generating-sortable-stripe-like-ids-with-segment-ksuids)
+- How timestamp precision, randomness and encoded length differ. [KSUID vs ULID](https://ksuid.net/compare/ksuid-vs-ulid)
+- Binary layouts and standard text representations. [ULID specification](https://github.com/ulid/spec) · [Segment's KSUID reference implementation](https://github.com/segmentio/ksuid)
+- Digit alphabets and their ordering. [Crockford Base32](https://www.crockford.com/base32.html) · [KSUID Base62 encoder](https://github.com/segmentio/ksuid/blob/master/base62.go)
+- How ArtCraft assigns prefixes and generates typed IDs. [Prefix registry](https://github.com/storytold/artcraft-services/blob/main/crates/schema/public/tokens/src/prefixes.rs) · [MediaFileToken](https://github.com/storytold/artcraft-services/blob/main/crates/schema/public/tokens/src/tokens/media_files.rs) · [Token generator](https://github.com/storytold/artcraft-services/blob/main/crates/schema/public/tokens/src/macros/impl_crockford_generator.rs)
