@@ -9,7 +9,7 @@ Craft IDs are the prefixed strings we use for database primary keys, foreign key
 | Part | In the diagram | Purpose |
 | --- | --- | --- |
 | Resource prefix | `user_` | Tells a person reading the ID that it refers to a user. The final underscore marks where the alphanumeric body begins, even for a multiword prefix such as `render_job_`. |
-| App special data (optional) | `3` | Identifies the cluster that minted this ID. Most services omit this field. |
+| App special data (optional) | `3` | With active-active writes, `3` can identify the cluster that accepted the write. The issuer can look up the record there before it has replicated elsewhere, avoiding a false “not found.” Other uses include identifying a data center or shard. |
 | Timestamp | `01jgfjjz3v` | Records the millisecond the issuer minted this example. IDs from the same cluster sort by this timestamp. |
 | Randomness | `fvjc7v0b9vhvkzbp` | Gives IDs minted in the same millisecond independent values. With enough random bits, separate workers can issue IDs with low collision risk without coordinating a counter. |
 
