@@ -16,7 +16,7 @@ A Craft ID pairs a readable resource prefix with an alphanumeric body. **API cal
 
 - **Diagnose a failure from a log line.** In an ArtCraft generation trace, `jinf_` identifies the inference job and `m_` identifies its output media file. Either value still carries that clue when pasted into a ticket.
 - **Filter and redact.** An operator can search for `render_job_` to find render jobs. The issuer can use its prefix registry to redact IDs in free text. Clients should redact sensitive fields by name so newly issued token formats are covered too.
-- **Copy the whole ID.** Many editors on Windows, macOS and Linux treat letters, digits and underscores as one word. A double-click selects it for copying. Dashes often break that selection. In an interface with a **Copy ID** button, one click copies the value.
+- **Copy the whole ID.** In browsers and terminals on Windows, macOS and Linux, a double-click on a Craft ID typically highlights the whole string, ready to copy. Ordinary word selection keeps letters, digits and underscores together. A dash often creates a word boundary and leaves only part of the ID highlighted.
 - **Group database keys by time.** With the same prefix, alphabet and fixed-width layout, bytewise ordering puts earlier clock ticks first. IDs issued in the same tick can appear in any order. Use an explicit time field for queries that span formats.
 
 ## Using an ID from an API
