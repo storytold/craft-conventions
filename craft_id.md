@@ -40,7 +40,7 @@ Craft IDs are the prefixed strings we use for database primary keys, foreign key
 - **Use an ID directly in a URL.** ASCII letters, digits and underscores fit in a URL path segment without escaping. The same string can travel from a database key to an API link and back. [KSUID text representation](https://github.com/segmentio/ksuid)
 - **Read an ID over the phone.** With a single-case Crockford body, support staff can dictate a reference without calling out capitals or distinguishing the letter O from the digit zero. [Crockford’s design goals](https://www.crockford.com/base32.html)
 
-## Always Treat as Opaque
+## Always treat as opaque
 
 **API callers must treat every ID and token as an opaque, case-sensitive string.** Store and pass the whole value verbatim. Its prefix, format and length may change for newly issued values.
 
