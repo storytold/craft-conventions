@@ -20,31 +20,24 @@ Craft IDs are the prefixed strings we use for database primary keys, foreign key
 - **Copy the whole ID.** In browsers and terminals on Windows, macOS and Linux, a double-click on a Craft ID typically highlights the whole string, ready to copy. Ordinary word selection keeps letters, digits and underscores together. A dash often creates a word boundary and leaves only part of the ID highlighted. For example, try to use a single or double click to highlight craft ID `user_01jgfjjz3vfvjc7v0b9vhvkzbp` vs. UUID `a67dc480-93fe-4b21-8db5-e9caf701263d`.
 - **Group database keys by time.** With the same prefix, alphabet and fixed-width layout, bytewise ordering puts earlier clock ticks first. IDs issued in the same tick can appear in any order. Use an explicit time field for queries that span formats.
 
-## Using an ID from an API
+## Always Treat as Opaque
 
 **API callers must treat every ID and token as an opaque, case-sensitive string.** Store and pass the whole value verbatim. Its prefix, format and length may change for newly issued values.
 
 Pass `user_id` straight to the users endpoint, even when its prefix is unfamiliar. Never validate, route or authorize a request based on an ID or token prefix. Read resource type and creation time from the API's documented fields. Describe IDs as opaque strings in SDKs and schemas, and use variable-length storage so longer values round-trip intact.
 
-## 15 fictional IDs
+## Some examples
 
 | Timestamp layout | Body alphabet | Full ID |
 | --- | --- | --- |
 | ULID | Crockford lower | `user_01jgfjjz3vfvjc7v0b9vhvkzbp` |
 | ULID | Crockford lower | `proj_01jgfjjz3ywwy04eheht8396xm` |
-| ULID | Crockford lower | `doc_01jgfjjz412een8jw23c9yqtgm` |
-| ULID | Crockford upper | `org_01JGFJJZ3WX1YB8Q05NMW9TP4G` |
 | ULID | Crockford upper | `file_01JGFJJZ3Z7EE3B3SPY2HHPTPK` |
-| ULID | Crockford upper | `rev_01JGFJJZ42T7KNNJKNG5AEW8A7` |
 | ULID | Base62 | `team_02ygPqz7Z9WQVHZQuPXljv` |
-| ULID | Base62 | `asset_02ygPqz7rXoNX82b3kTOZC` |
 | KSUID | Crockford lower | `job_2g13f22yhjcg483tzbnq28231hc5mh2z` |
 | KSUID | Crockford lower | `evt_2g13f2xg9w02pvdzyk8ngz8cvjwnr6y9` |
-| KSUID | Crockford lower | `run_2g13f3ncq8jn2880z05ndz1wsmaccpz5` |
 | KSUID | Crockford upper | `render_job_2G13F2C8E9RD1JY5C2QKBW9JDNAYKPYW` |
-| KSUID | Crockford upper | `export_2G13F36MDBQ0HK29YV8YPGC01GEPQAT5` |
 | KSUID | Base62 | `batch_2r0IYALlkmjtAW93YFMaPqyCW2J` |
-| KSUID | Base62 | `hook_2r0IYVbyshBUxlMgTKBhNfwTDTq` |
 
 ## Choosing a format for new IDs
 
