@@ -1,4 +1,12 @@
-Craft Conventions
-=================
+# Craft Conventions
 
-This repository contains a number of style guides, engineering guidelines, language/library preferences, and more.
+Engineering defaults for people and agents working on Craft projects. Start with the decision in front of you.
+
+| When you need to… | Read |
+| --- | --- |
+| Choose a repository or language for a feature | [Repository and language choices](language_preference.md) |
+| Structure a Rust module or pick a crate | [Rust style guide](rust.md) |
+| Give a database row or API resource a stable identifier | [Craft IDs](craft_id.md) |
+| Issue a credential that a user can copy and revoke | [Secrets](secrets.md) |
+
+For an existing project, check its README, agent instructions and nearby code before applying a default. Preserve published formats that clients already depend on.

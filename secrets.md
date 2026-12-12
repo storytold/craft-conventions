@@ -1,6 +1,12 @@
-Secrets
-=======
+# Secrets
 
-- Secrets we create and expose to users should have a prefix, similar to our database identifiers.
-- The prefix should tell the user what system the secret is for, not just a generic "sk_" prefix.
-- Never use bare UUIDs
+Give every user-facing credential a stable prefix that names the issuing system and purpose. For example, `artcraft_api_` identifies an ArtCraft API key and `render_hook_` identifies a render webhook secret. A recognizable prefix helps support route a report and gives secret scanners a pattern to redact.
+
+## Issuing and handling credentials
+
+- Generate the secret body with a cryptographically secure random generator. One straightforward format is a service prefix followed by 32 random bytes encoded in Crockford Base32. Keep bare UUIDs out of credential formats.
+- Show a new API key once. For a bearer key used only to verify incoming requests, store a digest and compare it in constant time. For a secret the service must retrieve, such as a webhook signing key, use the service's secret store.
+- Give the credential record its own public ID for listings, logs and revocation. Redact the credential itself from logs, traces and error messages.
+- Support rotation and revocation. If a key leaks, revoke it and issue a replacement. Use explicitly incomplete examples such as `artcraft_api_<redacted>` in docs and tickets.
+
+A resource ID can appear in a URL. Possession of a bearer key grants access, so callers should transmit it in the authorization header over HTTPS. See [Craft IDs](craft_id.md) and the [OWASP secrets management guide](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html).
