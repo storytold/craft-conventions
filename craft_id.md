@@ -12,6 +12,19 @@ Craft IDs are the prefixed strings we use for database primary keys, foreign key
 | Timestamp | `01jgfjjz3v` | Records the millisecond the issuer minted this example. Putting time first in the body lets IDs from different ticks sort by generation time within this format. |
 | Randomness | `fvjc7v0b9vhvkzbp` | Gives IDs minted in the same millisecond independent values. With enough random bits, separate workers can issue IDs with low collision risk without coordinating a counter. |
 
+## Some examples
+
+| Full ID | Timestamp layout | Body alphabet |
+| --- | --- | --- |
+| `user_01jgfjjz3vfvjc7v0b9vhvkzbp` | ULID | Crockford lower |
+| `proj_01jgfjjz3ywwy04eheht8396xm` | ULID | Crockford lower |
+| `file_01JGFJJZ3Z7EE3B3SPY2HHPTPK` | ULID | Crockford upper |
+| `team_02ygPqz7Z9WQVHZQuPXljv` | ULID | Base62 |
+| `job_2g13f22yhjcg483tzbnq28231hc5mh2z` | KSUID | Crockford lower |
+| `evt_2g13f2xg9w02pvdzyk8ngz8cvjwnr6y9` | KSUID | Crockford lower |
+| `render_job_2G13F2C8E9RD1JY5C2QKBW9JDNAYKPYW` | KSUID | Crockford upper |
+| `batch_2r0IYALlkmjtAW93YFMaPqyCW2J` | KSUID | Base62 |
+
 ## Why the format works
 
 - **Easily spot IDs in log lines.** In an ArtCraft generation trace, `jinf_` identifies the inference job and `m_` identifies its output media file. You know what these are in raw logs, and either value still carries that clue when pasted into a ticket. These are human-/SRE-first IDs.
@@ -25,19 +38,6 @@ Craft IDs are the prefixed strings we use for database primary keys, foreign key
 **API callers must treat every ID and token as an opaque, case-sensitive string.** Store and pass the whole value verbatim. Its prefix, format and length may change for newly issued values.
 
 Pass `user_id` straight to the users endpoint, even when its prefix is unfamiliar. Never validate, route or authorize a request based on an ID or token prefix. Read resource type and creation time from the API's documented fields. Describe IDs as opaque strings in SDKs and schemas, and use variable-length storage so longer values round-trip intact.
-
-## Some examples
-
-| Timestamp layout | Body alphabet | Full ID |
-| --- | --- | --- |
-| ULID | Crockford lower | `user_01jgfjjz3vfvjc7v0b9vhvkzbp` |
-| ULID | Crockford lower | `proj_01jgfjjz3ywwy04eheht8396xm` |
-| ULID | Crockford upper | `file_01JGFJJZ3Z7EE3B3SPY2HHPTPK` |
-| ULID | Base62 | `team_02ygPqz7Z9WQVHZQuPXljv` |
-| KSUID | Crockford lower | `job_2g13f22yhjcg483tzbnq28231hc5mh2z` |
-| KSUID | Crockford lower | `evt_2g13f2xg9w02pvdzyk8ngz8cvjwnr6y9` |
-| KSUID | Crockford upper | `render_job_2G13F2C8E9RD1JY5C2QKBW9JDNAYKPYW` |
-| KSUID | Base62 | `batch_2r0IYALlkmjtAW93YFMaPqyCW2J` |
 
 ## Choosing a format for new IDs
 
